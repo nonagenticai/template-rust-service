@@ -1,7 +1,7 @@
 //! Migrations against a real Postgres 18.
 //!
 //! Server selection: `TEST_DATABASE_URL`, else `DATABASE_URL` (a URL whose user may CREATE
-//! DATABASE), else an ephemeral `postgres:18` container started here with docker and removed
+//! DATABASE), else an ephemeral `postgres:19` container started here with docker and removed
 //! afterwards, else FAIL (never skip). Set `TEST_PG_REGISTRY` to a registry prefix such as
 //! `registry.example.com/library` to pull the image from a mirror. Each run gets its own
 //! fresh database, dropped at the end.
@@ -43,8 +43,8 @@ async fn server() -> Server {
         };
     }
     let image = match std::env::var("TEST_PG_REGISTRY") {
-        Ok(r) if !r.trim().is_empty() => format!("{}/postgres:18", r.trim_end_matches('/')),
-        _ => "postgres:18".to_owned(),
+        Ok(r) if !r.trim().is_empty() => format!("{}/postgres:19", r.trim_end_matches('/')),
+        _ => "postgres:19".to_owned(),
     };
     let out = Command::new("docker")
         .args([

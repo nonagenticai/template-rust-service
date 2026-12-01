@@ -43,7 +43,7 @@ Configuration is environment only:
 Migrations in `migrations/*.sql` are embedded in the binary and applied at startup.
 
 ```bash
-docker run -d --rm -p 127.0.0.1:5432:5432 -e POSTGRES_PASSWORD=postgres postgres:18
+docker run -d --rm -p 127.0.0.1:5432:5432 -e POSTGRES_PASSWORD=postgres postgres:19
 export DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/postgres
 export BIND_ADDR=127.0.0.1:8080
 cargo run --locked
@@ -81,7 +81,7 @@ cargo test --locked
 ```
 
 `tests/db.rs` chooses its server in this order: `TEST_DATABASE_URL`, else `DATABASE_URL`
-(a URL whose user may `CREATE DATABASE`), else an ephemeral `postgres:18` container started
+(a URL whose user may `CREATE DATABASE`), else an ephemeral `postgres:19` container started
 with docker and removed afterwards. Set `TEST_PG_REGISTRY` (for example
 `registry.example.com/library`) to pull that image from a mirror. With no URL and no docker
 it fails — it never skips. Each run creates its own database and drops it at the end.
