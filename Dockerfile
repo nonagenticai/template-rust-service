@@ -4,7 +4,7 @@
 # `docker build .` works on a fresh clone with no registry credentials. The builder installs
 # the pinned toolchain with rustup.
 # RUST_TOOLCHAIN must equal rust-toolchain.toml.
-ARG RUST_TOOLCHAIN=1.99.0
+ARG RUST_TOOLCHAIN=1.101.0
 
 FROM debian:13-slim AS build
 ARG RUST_TOOLCHAIN

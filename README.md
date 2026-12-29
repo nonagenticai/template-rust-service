@@ -9,7 +9,7 @@ it, and write handlers.
 
 ## Stack
 
-Rust 1.99.0 (pinned in `rust-toolchain.toml` and the Dockerfile), edition 2024, axum 0.8,
+Rust 1.101.0 (pinned in `rust-toolchain.toml` and the Dockerfile), edition 2024, axum 0.8,
 tokio, sqlx 0.9 (runtime queries only — no `query!` macros, so a build needs no database),
 utoipa + utoipa-axum, tracing (JSON logs), thiserror, serde.
 
